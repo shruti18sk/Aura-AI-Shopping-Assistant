@@ -1,4 +1,4 @@
-# Aura — AI-Powered Shopping Assistant
+# Aura - AI-Powered Shopping Assistant
 
 Aura is an AI-powered shopping assistant built with **Streamlit, LangChain, Groq, and SQLite**. It helps users discover products, explore organic alternatives, compare customer ratings, and find similar products using image-based search.
 
