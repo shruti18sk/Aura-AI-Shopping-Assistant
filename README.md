@@ -42,15 +42,11 @@ Aura presents product recommendations with product IDs, prices, ratings, and org
 
 ### 5. Session Management
 
-Aura includes a session management section in the sidebar that displays the current conversation's message count. Users can monitor their chat activity and access the conversation management option.
-
 ![Session Management](screenshots/05-session-management.png)
 
 ### 6. Clear Conversation
 
-The Clear Conversation option allows users to reset the current chat and start a new shopping conversation. After clearing the conversation, the message counter returns to zero.
-
-![Clear Conversation](screenshots/06-session-cleared.png)
+![Clear Conversation](screenshots/06-session-management.png)
 
 ### 7. Image-Based Product Search
 
