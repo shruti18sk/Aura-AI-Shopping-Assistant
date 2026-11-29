@@ -47,17 +47,47 @@ The application combines a conversational AI agent with a product database to ma
 
 ## Application Preview
 
-The following screenshots demonstrate the main application interface and its features.
+### 1. Home Interface
 
-| Screenshot | Description |
-|---|---|
-| `01-home-interface.png` | Aura homepage and welcome interface |
-| `02-chat-interaction.png` | Product search and AI recommendation |
-| `03-agent-thinking.png` | Agent processing a follow-up request |
-| `04-shopping-results.png` | Multiple product recommendations |
-| `05-session-management.png` | Shopping session with message count |
-| `06-session-management.png` | Cleared shopping session |
-| `07-image-upload.png` | Image upload and product discovery |
+The Aura homepage introduces the AI shopping assistant and provides access to its main features, including smart discovery, rating insights, and visual search.
+
+![Aura Home Interface](screenshots/01-home-interface.png)
+
+### 2. Chat Interaction
+
+Users can describe their shopping requirements in natural language and receive product recommendations with prices, ratings, and product IDs.
+
+![Chat Interaction](screenshots/02-chat-interaction.png)
+
+### 3. Agent Processing
+
+The AI agent processes follow-up messages and handles shopping requests through its available tools.
+
+![Agent Processing](screenshots/03-agent-thinking.png)
+
+### 4. Shopping Results
+
+Aura presents matching products with their prices, customer ratings, organic status, and product IDs.
+
+![Shopping Results](screenshots/04-shopping-results.png)
+
+### 5. Session Management
+
+The sidebar displays the number of messages in the current shopping session and provides an option to clear the conversation.
+
+![Session Management](screenshots/05-session-management.png)
+
+### 6. Cleared Conversation
+
+After clearing the conversation, the session message counter resets to zero.
+
+![Cleared Session](screenshots/06-session-cleared.png)
+
+### 7. Image-Based Product Search
+
+Users can upload a product image and discover similar products. The AI vision model identifies product attributes and helps search the product database.
+
+![Image-Based Product Search](screenshots/07-image-upload.png)
 
 ## How It Works
 
@@ -133,7 +163,7 @@ Shopping-Agent/
     ├── 03-agent-thinking.png
     ├── 04-shopping-results.png
     ├── 05-session-management.png
-    ├── 06-session-management.png
+    ├── 06-session-cleared.png
     └── 07-image-upload.png
 ```
 
