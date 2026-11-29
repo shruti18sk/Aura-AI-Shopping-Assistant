@@ -5,12 +5,13 @@ Aura is an AI-powered shopping assistant designed to make product discovery smar
 ## Features
 
 - **Natural Language Product Search:** Find products by describing what you are looking for in everyday language.
-- **Image-Based Product Search:** Upload a product image and let the vision model identify the product category and generate relevant search keywords.
+- **Image-Based Product Search:** Upload a product image and let the vision model identify the product type and generate relevant search keywords.
 - **Smart Product Filtering:** Filter products based on price and organic or non-organic preferences.
 - **Product Rating Insights:** Retrieve average product ratings and review counts from the database.
 - **Minimum Rating Preferences:** Request products that meet a preferred minimum rating.
 - **Conversational Shopping:** Interact with the shopping assistant through a chat-based interface.
-- **Session Management:** View conversation activity and clear the current shopping conversation.
+- **Session Management:** View the number of messages in the current conversation and manage the shopping session.
+- **Clear Conversation:** Clear the current conversation and start a fresh shopping session.
 - **Order Management:** Confirm a product order and save the order record in the local SQLite database.
 
 ## Application Preview
@@ -41,15 +42,15 @@ Aura presents product recommendations with product IDs, prices, ratings, and org
 
 ### 5. Session Management
 
-The sidebar displays conversation activity and provides an option to clear the current conversation.
+Aura includes a session management section in the sidebar that displays the current conversation's message count. Users can monitor their chat activity and access the conversation management option.
 
 ![Session Management](screenshots/05-session-management.png)
 
 ### 6. Clear Conversation
 
-Users can reset their current conversation and start a fresh shopping session.
+The Clear Conversation option allows users to reset the current chat and start a new shopping conversation. After clearing the conversation, the message counter returns to zero.
 
-![Session Cleared](screenshots/06-session-cleared.png)
+![Clear Conversation](screenshots/06-session-cleared.png)
 
 ### 7. Image-Based Product Search
 
@@ -114,11 +115,11 @@ Aura uses two Groq-hosted models for different tasks.
 ```text
 Aura-AI-Shopping-Assistant/
 │
-├── app.py                  # Streamlit application interface
-├── shopping_agent.py       # AI agent, tools, and product search logic
-├── reviews_api.py           # Product rating and review retrieval
-├── setup_db.py              # Database creation and sample data
-├── store.db                 # SQLite database
+├── app.py
+├── shopping_agent.py
+├── reviews_api.py
+├── setup_db.py
+├── store.db
 │
 ├── resources/
 │   ├── elephant.png
@@ -134,7 +135,7 @@ Aura-AI-Shopping-Assistant/
 │   ├── 06-session-cleared.png
 │   └── 07-image-upload.png
 │
-├── .env.sample              # Environment variable template
+├── .env.sample
 ├── .gitignore
 ├── .python-version
 ├── pyproject.toml
@@ -223,7 +224,7 @@ Add your Groq API key:
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-A `.env.sample` file is included as a reference for the environment variable configuration.
+A `.env.sample` file is included as a reference for environment variable configuration.
 
 Never commit your actual API keys or `.env` file to GitHub.
 
@@ -245,7 +246,7 @@ Aura will be available in your browser through the local Streamlit server.
 
 ## Example Queries
 
-Try these prompts to explore Aura's shopping capabilities:
+Try these prompts to explore Aura's shopping capabilities.
 
 **Product Discovery**
 - Find organic honey under $15.
@@ -276,8 +277,6 @@ Try these prompts to explore Aura's shopping capabilities:
 The provided application code uses Groq for its language and vision models. The additional variables are included in the environment template but are not required by the described Groq-based workflow.
 
 ## Future Improvements
-
-Potential enhancements for Aura include:
 
 - Semantic product search using vector embeddings.
 - More advanced visual product matching.
