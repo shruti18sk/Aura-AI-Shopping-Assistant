@@ -1,121 +1,92 @@
 # Aura — AI-Powered Shopping Assistant
 
-Aura is an AI-powered shopping assistant built with **Streamlit, LangChain, Groq, and SQLite**. It helps users discover products, explore organic alternatives, compare customer ratings, and find similar products using image-based search.
-
-The application combines a conversational AI agent with a product database to make product discovery and shopping interactions easier.
+Aura is an AI-powered shopping assistant designed to make product discovery smarter, easier, and more interactive. Built using Python, Streamlit, LangChain, and Groq, Aura allows users to search for products through natural language, discover products using images, compare ratings, apply filters, and manage shopping orders through a conversational interface.
 
 ## Features
 
-### 1. Smart Product Discovery
-
-- Search products using natural language queries.
-- Find products by name, description, or category.
-- Filter products according to a maximum price.
-- Explore organic and non-organic options.
-
-### 2. Customer Rating Insights
-
-- Retrieve average product ratings.
-- Calculate the number of customer reviews.
-- Compare products using their ratings.
-- Filter recommendations according to a minimum rating requirement.
-
-### 3. Image-Based Product Search
-
-- Upload product images in JPG, JPEG, PNG, or WEBP format.
-- Use an AI vision model to identify product attributes.
-- Extract product type, search keywords, organic status, and description.
-- Search the product database using the extracted information.
-- Discover similar product options.
-
-### 4. Shopping and Order Management
-
-- Receive numbered product recommendations with product IDs.
-- Select a product from the recommendations.
-- Confirm an order through the conversational interface.
-- Store order information in the SQLite database.
-
-**Note:** The current checkout functionality records orders in the local database. It does not integrate a real payment gateway or shipping service.
-
-### 5. Conversational Interface
-
-- Interact with the shopping assistant through a chat interface.
-- Ask follow-up questions during a shopping session.
-- View conversation history.
-- Clear the current conversation when needed.
-- Use suggested prompts to get started.
+- **Natural Language Product Search:** Find products by describing what you are looking for in everyday language.
+- **Image-Based Product Search:** Upload a product image and let the vision model identify the product category and generate relevant search keywords.
+- **Smart Product Filtering:** Filter products based on price and organic or non-organic preferences.
+- **Product Rating Insights:** Retrieve average product ratings and review counts from the database.
+- **Minimum Rating Preferences:** Request products that meet a preferred minimum rating.
+- **Conversational Shopping:** Interact with the shopping assistant through a chat-based interface.
+- **Session Management:** View conversation activity and clear the current shopping conversation.
+- **Order Management:** Confirm a product order and save the order record in the local SQLite database.
 
 ## Application Preview
 
 ### 1. Home Interface
 
-The Aura homepage introduces the AI shopping assistant and provides access to its main features, including smart discovery, rating insights, and visual search.
+The Aura dashboard provides a clean shopping interface with suggested prompts, shopping features, and image upload functionality.
 
 ![Aura Home Interface](screenshots/01-home-interface.png)
 
-### 2. Chat Interaction
+### 2. Conversational Product Search
 
-Users can describe their shopping requirements in natural language and receive product recommendations with prices, ratings, and product IDs.
+Search for products using natural language. Aura understands product requirements and retrieves relevant options.
 
 ![Chat Interaction](screenshots/02-chat-interaction.png)
 
-### 3. Agent Processing
+### 3. AI Agent Processing
 
-The AI agent processes follow-up messages and handles shopping requests through its available tools.
+The assistant processes user requests and works through the available tools to find relevant products.
 
-![Agent Processing](screenshots/03-agent-thinking.png)
+![Agent Thinking](screenshots/03-agent-thinking.png)
 
-### 4. Shopping Results
+### 4. Shopping Recommendations
 
-Aura presents matching products with their prices, customer ratings, organic status, and product IDs.
+Aura presents product recommendations with product IDs, prices, ratings, and organic status.
 
 ![Shopping Results](screenshots/04-shopping-results.png)
 
 ### 5. Session Management
 
-The sidebar displays the number of messages in the current shopping session and provides an option to clear the conversation.
+The sidebar displays conversation activity and provides an option to clear the current conversation.
 
 ![Session Management](screenshots/05-session-management.png)
 
-### 6. Cleared Conversation
+### 6. Clear Conversation
 
-After clearing the conversation, the session message counter resets to zero.
+Users can reset their current conversation and start a fresh shopping session.
 
-![Cleared Session](screenshots/06-session-cleared.png)
+![Session Cleared](screenshots/06-session-cleared.png)
 
 ### 7. Image-Based Product Search
 
-Users can upload a product image and discover similar products. The AI vision model identifies product attributes and helps search the product database.
+Upload a product image to identify the product type and discover relevant products from the database.
 
 ![Image-Based Product Search](screenshots/07-image-upload.png)
 
 ## How It Works
 
-Aura uses a conversational AI agent connected to a set of specialized tools.
+Aura combines conversational AI, image understanding, and database-driven product retrieval.
 
 ### Text-Based Product Search
 
-1. The user describes the product they are looking for.
-2. The AI agent calls `search_products()` to retrieve matching products.
-3. The agent calls `get_rating()` to retrieve product ratings.
-4. Matching products are presented with their prices, ratings, organic status, and product IDs.
-5. The user can explicitly confirm an order.
+1. The user enters a product request in the Streamlit chat interface.
+2. The LangChain-powered agent interprets the request.
+3. The agent uses the product search tool to query the SQLite database.
+4. Products are filtered according to available criteria such as price and organic status.
+5. Product ratings and review counts are retrieved.
+6. The assistant presents relevant recommendations in the conversation.
 
 ### Image-Based Product Search
 
 1. The user uploads a product image.
-2. The image is temporarily saved by the Streamlit application.
-3. The `describe_product_image()` tool sends the image to a vision model.
-4. The vision model extracts relevant product attributes.
-5. The agent uses the extracted search keywords with `search_products()`.
-6. Matching products and their ratings are presented to the user.
+2. The vision model analyzes the uploaded image.
+3. The model extracts information such as product type, search keywords, organic preference, and description.
+4. The extracted keywords are used to search the product database.
+5. Relevant product recommendations are displayed in the chat interface.
 
-### Order Processing
+**Note:** Image-based search uses AI-generated product descriptions and keyword-based database search. It does not perform embedding-based or pixel-level visual similarity matching.
+
+### Order Management
 
 1. The user selects a recommended product.
-2. The agent identifies its product ID from the conversation.
-3. After explicit confirmation, the agent calls `checkout()`.
-4. The order is inserted into the SQLite `orders` table.
+2. The assistant asks for confirmation before proceeding.
+3. After confirmation, the checkout tool records the order in the SQLite database.
+
+The current implementation stores order records locally. It does not integrate with a real payment gateway or shipping service.
 
 ## Technology Stack
 
@@ -123,48 +94,51 @@ Aura uses a conversational AI agent connected to a set of specialized tools.
 |---|---|
 | Python | Core programming language |
 | Streamlit | Interactive web application |
-| LangChain | AI agent and tool orchestration |
-| Groq | Language model and vision model inference |
+| LangChain | AI agent orchestration and tool integration |
+| Groq | Large language model inference |
 | SQLite | Product, review, and order database |
+| SQL | Database queries and product filtering |
 | python-dotenv | Environment variable management |
-| SQL | Product search and database operations |
 
-### AI Models
+## AI Models
 
-The project uses Groq-hosted models through LangChain:
+Aura uses two Groq-hosted models for different tasks.
 
-- **`openai/gpt-oss-120b`** — Main conversational shopping agent.
-- **`qwen/qwen3.8-27b`** — Vision model for product image analysis.
+| Model | Purpose |
+|---|---|
+| `openai/gpt-oss-120b` | Main conversational shopping agent |
+| `qwen/qwen3.8-27b` | Vision model for product image analysis |
 
 ## Project Structure
 
 ```text
-Shopping-Agent/
+Aura-AI-Shopping-Assistant/
 │
-├── app.py                  # Streamlit application and user interface
-├── shopping_agent.py       # AI agent, tools, and shopping workflows
-├── reviews_api.py           # Product rating and review functions
+├── app.py                  # Streamlit application interface
+├── shopping_agent.py       # AI agent, tools, and product search logic
+├── reviews_api.py           # Product rating and review retrieval
 ├── setup_db.py              # Database creation and sample data
-│
 ├── store.db                 # SQLite database
-├── pyproject.toml            # Project dependencies and configuration
-├── .python-version           # Python version configuration
-├── .env.sample               # Environment variable template
-├── .gitignore                # Git ignored files
 │
 ├── resources/
 │   ├── elephant.png
 │   ├── honey.png
 │   └── oats.png
 │
-└── screenshots/
-    ├── 01-home-interface.png
-    ├── 02-chat-interaction.png
-    ├── 03-agent-thinking.png
-    ├── 04-shopping-results.png
-    ├── 05-session-management.png
-    ├── 06-session-cleared.png
-    └── 07-image-upload.png
+├── screenshots/
+│   ├── 01-home-interface.png
+│   ├── 02-chat-interaction.png
+│   ├── 03-agent-thinking.png
+│   ├── 04-shopping-results.png
+│   ├── 05-session-management.png
+│   ├── 06-session-cleared.png
+│   └── 07-image-upload.png
+│
+├── .env.sample              # Environment variable template
+├── .gitignore
+├── .python-version
+├── pyproject.toml
+└── README.md
 ```
 
 ## Database Design
@@ -173,61 +147,53 @@ Aura uses SQLite to store product information, customer reviews, and order recor
 
 The database contains three main tables:
 
-### 1. Products
+### Products
 
-Stores product details, including:
+Stores product information, including:
 
 - Product ID
 - Product name
+- Description
 - Category
 - Price
-- Description
 - Organic status
 
-### 2. Reviews
+### Reviews
 
-Stores customer review information, including:
+Stores product review information used to calculate:
 
-- Review ID
-- Product ID
-- Rating
-- Reviewer name
-- Review text
+- Average product rating
+- Total number of reviews
 
-### 3. Orders
+### Orders
 
-Stores order records, including:
+Stores order records created through the checkout functionality.
 
-- Order ID
-- Product ID
-- Product name
-- Price
-- Order timestamp
-
-The database is initialized with **32 sample products** across multiple categories, along with sample customer reviews.
+The project includes sample product and review data to demonstrate the shopping assistant's capabilities.
 
 ## Installation and Setup
 
-### Prerequisites
-
-- Python 3.14
-- pip
-- A Groq API key
+Follow these steps to run Aura locally.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shruti18sk/Shopping-Agent.git
-cd Shopping-Agent
+git clone https://github.com/shruti18sk/Aura-AI-Shopping-Assistant.git
 ```
 
-### 2. Create a Virtual Environment
+### 2. Navigate to the Project Directory
+
+```bash
+cd Aura-AI-Shopping-Assistant
+```
+
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it:
+Activate the environment:
 
 **Windows:**
 
@@ -241,69 +207,85 @@ Activate it:
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -e .
 ```
 
-### 4. Configure Environment Variables
+### 5. Configure Environment Variables
 
-Create a `.env` file in the project root using `.env.sample` as a template.
+Create a `.env` file in the project root directory.
+
+Add your Groq API key:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Keep your actual API key private. Never commit your `.env` file to GitHub.
+A `.env.sample` file is included as a reference for the environment variable configuration.
 
-### 5. Initialize the Database
+Never commit your actual API keys or `.env` file to GitHub.
+
+### 6. Initialize the Database
 
 ```bash
 python setup_db.py
 ```
 
-This creates the database tables and inserts the sample products and reviews.
+This creates the SQLite database and populates it with sample products and reviews.
 
-### 6. Run the Application
+### 7. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+Aura will be available in your browser through the local Streamlit server.
 
 ## Example Queries
 
-Try these prompts in Aura:
+Try these prompts to explore Aura's shopping capabilities:
 
+**Product Discovery**
 - Find organic honey under $15.
-- Show me products with 4.5+ ratings.
-- I want healthy snacks under $10.
-- Find organic almond milk.
-- Find products similar to this image.
+- Show me some healthy snacks.
+- Find products in the grains and cereals category.
+
+**Price and Preference Filtering**
+- Find organic products under $10.
+- Show me non-organic snacks.
+- Find products with a rating above 4 stars.
+
+**Product Information**
+- What are the ratings of these products?
+- Which product has the highest rating?
+- Show me the available product options.
+
+**Image-Based Search**
+- Upload an image of a product to discover related items.
 
 ## Environment Variables
 
-| Variable | Purpose |
+| Variable | Description |
 |---|---|
-| `GROQ_API_KEY` | Required for the Groq language and vision models |
+| `GROQ_API_KEY` | Required for accessing Groq-hosted AI models |
 | `GOOGLE_API_KEY` | Included in the sample environment template |
 | `LANGSMITH_API_KEY` | Included in the sample environment template |
 
-The currently shared agent implementation uses Groq directly. Google API and LangSmith credentials are present in the sample template but are not directly used by the shared application code.
+The provided application code uses Groq for its language and vision models. The additional variables are included in the environment template but are not required by the described Groq-based workflow.
 
 ## Future Improvements
 
-Potential improvements for future versions include:
+Potential enhancements for Aura include:
 
-- Real payment gateway integration.
-- Product inventory management.
-- Persistent user accounts and shopping histories.
-- More advanced image similarity search.
-- Product recommendations based on user preferences.
-- Improved database transaction and error handling.
-- Order tracking and shipping integration.
+- Semantic product search using vector embeddings.
+- More advanced visual product matching.
+- Persistent user accounts and shopping history.
+- Product comparison functionality.
+- Integration with real payment gateways.
+- Order tracking and delivery management.
+- Improved product recommendation algorithms.
 
 ## Author
 
@@ -313,4 +295,4 @@ GitHub: [@shruti18sk](https://github.com/shruti18sk)
 
 ---
 
-*Aura — Making product discovery smarter with conversational AI.*
+If you find this project interesting, feel free to explore the repository and its implementation.
